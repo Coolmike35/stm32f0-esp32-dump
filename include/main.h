@@ -14,11 +14,12 @@
 #include "Arduino.h"
 
 #define BUTTON1_Pin 4
-#define LED1_Pin 25
-#define TARGET_RESET_Pin 27
-#define TARGET_PWR_Pin 26
-#define SWDIO_Pin 14
-#define SWCLK_Pin 15
+#define LED1_Pin 2
+#define TARGET_RESET_Pin 18
+#define TARGET_PWR_Pin 19
+#define SWDIO_Pin 23
+#define SWCLK_Pin 5
+
 
 #define MAX_READ_ATTEMPTS (100u)
 

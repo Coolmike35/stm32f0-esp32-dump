@@ -11,15 +11,11 @@
 
 #include "main.h"
 
-#define MWAIT __asm__ __volatile__( \
-    ".syntax unified 		\n"          \
-    "	movs r0, #0x20 		\n"          \
-    "1: 	subs r0, #1 		\n"          \
-    "	bne 1b 			\n"                 \
-    ".syntax divided"               \
-    :                               \
-    :                               \
-    : "cc", "r0")
+/* Busy-wait used to pace SWD bit-banging (ESP32 project). */
+#ifndef MWAIT_DELAY_US
+#define MWAIT_DELAY_US 1
+#endif
+#define MWAIT do { delayMicroseconds(MWAIT_DELAY_US); } while (0)
 
 #define N_READ_TURN (3u)
 

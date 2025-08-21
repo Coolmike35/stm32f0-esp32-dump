@@ -22,10 +22,11 @@ void targetRestore(void) {
     digitalWrite(TARGET_RESET_Pin, HIGH);
 }
 
+/* ESP32 project with single PNP high-side switch: LOW = ON, HIGH = OFF */
 void targetPowerOff(void) {
-    digitalWrite(TARGET_PWR_Pin, LOW);
+	digitalWrite(TARGET_PWR_Pin, HIGH);
 }
 
 void targetPowerOn(void) {
-    digitalWrite(TARGET_PWR_Pin, HIGH);
+	digitalWrite(TARGET_PWR_Pin, LOW);
 }
